@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI WorkFlow Hacks - AI로 업무 시간 50% 줄이는 법</title>
+    <meta name="description" content="직장인을 위한 ChatGPT, 노코드 자동화, 생산성 앱 꿀팁. 실제 업무에 바로 적용 가능한 AI 솔루션">
+    <meta name="keywords" content="AI 업무 자동화, ChatGPT 활용, 노코드, Zapier, Notion, 생산성">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI WorkFlow Hacks - 업무 시간 50% 줄이는 AI 꿀팁">
+    <meta property="og:description" content="실직장인이 검증한 AI 업무 자동화 솔루션">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ai-workflow-hacks.com">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-button {
+            background: #667eea;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .card-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 15px;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        
+        .feature-item h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .feature-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .newsletter-input {
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            width: 300px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-button {
+            background: white;
+            color: #ff6b6b;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .newsletter-input {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🤖 AI WorkFlow Hacks</a>
+            <ul class="nav-menu">
+                <li><a href="#chatgpt">ChatGPT</a></li>
+                <li><a href="#nocode">노코드</a></li>
+                <li><a href="#apps">생산성 앱</a></li>
+                <li><a href="#templates">템플릿</a></li>
+                <li><a href="#consulting">컨설팅</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>AI로 업무 시간 50% 줄이는 법</h1>
+                <p>실직장인이 검증한 ChatGPT, 노코드 자동화, 생산성 앱 꿀팁</p>
+                <a href="#newsletter" class="cta-button">무료 템플릿 10종 받기</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="content-grid">
+                <div class="card" id="chatgpt">
+                    <div class="card-icon">💬</div>
+                    <h3>ChatGPT 업무 활용</h3>
+                    <p>이메일 자동화, 보고서 작성, 아이디어 발상까지. ChatGPT를 활용한 업무 효율화의 모든 것</p>
+                    <button class="card-button" onclick="showContent('chatgpt')">자세히 보기</button>
+                </div>
+
+                <div class="card" id="nocode">
+                    <div class="card-icon">⚡</div>
+                    <h3>노코드 자동화</h3>
+                    <p>Zapier, Make.com으로 코딩 없이 업무 자동화. 1시간 업무를 10분으로 만드는 법</p>
+                    <button class="card-button" onclick="showContent('nocode')">자세히 보기</button>
+                </div>
+
+                <div class="card" id="apps">
+                    <div class="card-icon">📱</div>
+                    <h3>생산성 앱 꿀팁</h3>
+                    <p>Notion, Slack, Teams 등 협업툴 완벽 활용법. 팀 생산성을 2배로 높이는 비밀</p>
+                    <button class="card-button" onclick="showContent('apps')">자세히 보기</button>
+                </div>
+
+                <div class="card" id="templates">
+                    <div class="card-icon">📋</div>
+                    <h3>템플릿 라이브러리</h3>
+                    <p>프롬프트, 업무 체크리스트, 자동화 레시피. 바로 복사해서 사용하는 프리미엄 템플릿</p>
+                    <button class="card-button" onclick="showContent('templates')">템플릿 보기</button>
+                </div>
+
+                <div class="card" id="consulting">
+                    <div class="card-icon">🎯</div>
+                    <h3>1:1 컨설팅</h3>
+                    <p>당신의 업무에 맞는 AI 자동화 솔루션 맞춤 설계. 전문가와 함께하는 최적화</p>
+                    <button class="card-button" onclick="showContent('consulting')">컨설팅 신청</button>
+                </div>
+
+                <div class="card" id="revenue">
+                    <div class="card-icon">💰</div>
+                    <h3>수익 모델</h3>
+                    <p>애드센스, 제휴마케팅, 유료 제품. 다중 수익원으로 안정적인 월 200만원 목표</p>
+                    <button class="card-button" onclick="showContent('revenue')">수익 전략</button>
+                </div>
+            </div>
+
+            <section class="features">
+                <h2>왜 AI WorkFlow Hacks인가?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">✅</div>
+                        <h4>실용성 최우선</h4>
+                        <p>이론 아닌 바로 적용 가능한 실제 꿀팁</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👥</div>
+                        <h4>실직장인 검증</h4>
+                        <p>현업에서 직접 사용하고 검증한 솔루션</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔄</div>
+                        <h4>지속적 업데이트</h4>
+                        <p>매주 새로운 AI 기술과 꿀팁 공유</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💎</div>
+                        <h4>프리미엄 퀄리티</h4>
+                        <p>스크린샷, 실제 사례로 증명하는 신뢰도</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="newsletter" id="newsletter">
+                <h2>🎁 무료 AI 업무 템플릿 10종</h2>
+                <p>ChatGPT 프롬프트, 자동화 레시피, 생산성 체크리스트를 지금 바로 다운로드하세요!</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="이메일 주소를 입력하세요" required>
+                    <button type="submit" class="newsletter-button">
+                        <span id="subscribe-text">템플릿 받기</span>
+                        <span id="subscribe-loading" class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AI WorkFlow Hacks. AI로 업무의 미래를 만듭니다.</p>
+            <p>문의: contact@ai-workflow-hacks.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            
+            const email = event.target.querySelector('input[type="email"]').value;
+            const submitText = document.getElementById('subscribe-text');
+            const loading = document.getElementById('subscribe-loading');
+            
+            // Show loading
+            submitText.style.display = 'none';
+            loading.style.display = 'inline-block';
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Hide loading
+                submitText.style.display = 'inline';
+                loading.style.display = 'none';
+                
+                // Show success message
+                submitText.textContent = '✅ 전송 완료!';
+                
+                // Reset form
+                event.target.reset();
+                
+                // Show download link
+                setTimeout(() => {
+                    alert('🎉 템플릿 다운로드 링크를 이메일로 전송했습니다!\n\n받으신 이메일을 확인해주세요.');
+                    submitText.textContent = '템플릿 받기';
+                }, 1000);
+            }, 2000);
+        }
+
+        // Content display function
+        function showContent(type) {
+            const content = {
+                chatgpt: {
+                    title: 'ChatGPT 업무 활용',
+                    description: '이메일 자동화, 보고서 작성, 아이디어 발상 등 ChatGPT를 활용한 업무 효율화 방법을 알려드립니다.',
+                    examples: [
+                        '이메일 자동화 프롬프트',
+                        '보고서 작성 템플릿',
+                        '아이디어 발상 기법',
+                        '회의록 자동화'
+                    ]
+                },
+                nocode: {
+                    title: '노코드 자동화',
+                    description: 'Zapier, Make.com 등을 활용한 코딩 없는 업무 자동화 레시피를 공유합니다.',
+                    examples: [
+                        'Gmail-Slack 연동',
+                        '캘린더-Notion 동기화',
+                        '설문조사 자동 수집',
+                        '업무 알림 자동화'
+                    ]
+                },
+                apps: {
+                    title: '생산성 앱 꿀팁',
+                    description: 'Notion, Slack, Teams 등 협업툴의 숨겨진 기능과 활용법을 알려드립니다.',
+                    examples: [
+                        'Notion 데이터베이스 활용',
+                        'Slack 봇 제작',
+                        'Teams 플러그인 활용',
+                        '협업 문서 관리'
+                    ]
+                },
+                templates: {
+                    title: '템플릿 라이브러리',
+                    description: '바로 복사해서 사용할 수 있는 프리미엄 템플릿을 다운로드하세요.',
+                    examples: [
+                        'ChatGPT 프롬프트 100종',
+                        '업무 체크리스트 50가지',
+                        '자동화 레시피 30개',
+                        '프리젠테이션 템플릿'
+                    ]
+                },
+                consulting: {
+                    title: '1:1 컨설팅',
+                    description: '당신의 업무에 맞는 AI 자동화 솔루션을 전문가와 함께 설계합니다.',
+                    examples: [
+                        '업무 프로세스 분석',
+                        'AI 도구 맞춤 추천',
+                        '자동화 솔루션 설계',
+                        '지속 관리 컨설팅'
+                    ]
+                },
+                revenue: {
+                    title: '수익 모델',
+                    description: '애드센스, 제휴마케팅, 유료 제품으로 다중 수익원을 구축하는 방법을 알려드립니다.',
+                    examples: [
+                        '애드센스 최적화',
+                        '제휴 상품 추천',
+                        '유료 콘텐츠 판매',
+                        '컨설팅 서비스 제공'
+                    ]
+                }
+            };
+
+            const selectedContent = content[type];
+            if (selectedContent) {
+                let contentHTML = `
+                    <h3>${selectedContent.title}</h3>
+                    <p>${selectedContent.description}</p>
+                    <h4>주요 내용:</h4>
+                    <ul>
+                `;
+                
+                selectedContent.examples.forEach(example => {
+                    contentHTML += `<li>${example}</li>`;
+                });
+                
+                contentHTML += `</ul>
+                    <div class="success-message">
+                        <strong>🚀 지금 바로 시작할 수 있습니다!</strong><br>
+                        뉴스레터를 구독하시면 가장 먼저 새로운 콘텐츠와 템플릿을 받으실 수 있습니다.
+                    </div>`;
+                
+                // 모달 대신 경고창으로 내용 표시
+                alert(contentHTML);
+            }
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+
+        console.log('🎉 AI WorkFlow Hacks 웹사이트가 완성되었습니다!');
+    </script>
+</body>
+</html>
